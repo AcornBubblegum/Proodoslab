@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Edit Project</title>
+
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background: #f4f6f9;
+                font-family: "Segoe UI", Tahoma, sans-serif;
+            }
+
+            .container {
+                max-width: 600px;
+                margin: 60px auto;
+                background: #ffffff;
+                padding: 30px 40px;
+                border-radius: 14px;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+            }
+
+            h1 {
+                text-align: center;
+                color: #333;
+                margin-bottom: 25px;
+                font-size: 26px;
+                letter-spacing: 0.5px;
+            }
+
+            label {
+                font-weight: 600;
+                color: #444;
+            }
+
+            input,
+            textarea,
+            select {
+                width: 100%;
+                padding: 12px 14px;
+                margin-top: 5px;
+                margin-bottom: 18px;
+                font-size: 15px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                background: #fafafa;
+                transition: 0.3s;
+            }
+
+            input:focus,
+            textarea:focus,
+            select:focus {
+                border-color: #4a90e2;
+                background: #fff;
+                outline: none;
+                box-shadow: 0 0 4px rgba(74, 144, 226, 0.4);
+            }
+
+            textarea {
+                min-height: 110px;
+                resize: vertical;
+            }
+
+            button {
+                width: 100%;
+                padding: 14px;
+                background: #4a90e2;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.25s;
+            }
+
+            button:hover {
+                background: #357ac9;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+            <h1>Edit Project</h1>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label>Title:</label>
+                <input name="title" value="{{ project.title }}">
+
+                <label>Description:</label>
+                <textarea name="description">{{ project.description }}</textarea>
+
+                <label>Sector:</label>
+                <select name="sector">
+                    <option selected>{{ project.sector }}</option>
+                    <option value="manufacturing">Manufacturing</option>
+                    <option value="construction">Construction</option>
+                    <option value="transport">Transport</option>
+                    <option value="technology">Technology</option>
+                    <option value="energy">Energy</option>
+                </select>
+
+                <label>Team Members:</label>
+                <input name="team_members" value="{{ project.team_members }}">
+
+                <label>Impact Score:</label>
+                <input type="number" name="impact_score" value="{{ project.impact_score }}">
+
+                <label>Update Image (optional):</label>
+                <input type="file" name="image">
+
+                <button type="submit">Update Project</button>
+            </form>
+        </div>
+
+    </body>
+
+</html>
